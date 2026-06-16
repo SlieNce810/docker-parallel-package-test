@@ -1,0 +1,7 @@
+./testcase/command-execute-whitelist.sh
+./testcase/dnf-module-install.sh
+./testcase/get-all-pkgs-list.sh
+./testcase/get-epol-uninstall-pkgs-list.sh
+./testcase/get-uninstall-pkgs-list.sh
+./testcase/sys-test-pkg-install-all.sh
+./testcase/yum-install-all-pkg.sh

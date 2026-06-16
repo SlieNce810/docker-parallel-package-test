@@ -1,0 +1,6 @@
+# repo-ID        def-stat pack-stat type
+AppStream        enabled  ts-pack   bin
+BaseOS           enabled  ts-pack   bin
+HighAvailability enabled  ts-pack   bin
+PowerTools       enabled  ts-pack   bin
+ResilientStorage enabled  ts-pack   bin

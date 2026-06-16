@@ -1,0 +1,21 @@
+#!/bin/bash
+# 测试套管理工具
+# 详细信息参考wiki: https://iwiki.woa.com/p/1513482298
+
+TST_TS_TOPDIR=$(realpath "$(dirname "$0")")
+export TST_TS_TOPDIR
+TST_RUN_DATATIME=$(date '+%Y%m%d%H%M%S')
+export TST_RUN_DATATIME
+TST_TS_ORI_CWD="$(pwd)"
+export TST_TS_ORI_CWD
+
+_tsuite_main() {
+    if [ ! -x "${TST_TS_TOPDIR}/tst_common/tsuite" ]; then
+        echo "tsuite common in submodule not checkout, please run command:"
+        echo "    git submodule init && git submodule update"
+        return 1
+    fi
+    "${TST_TS_TOPDIR}/tst_common/tsuite" "$@"
+}
+
+_tsuite_main "$@"

@@ -1,0 +1,13 @@
+#!/bin/bash
+# Time: 2024-11-15 11:10:12
+# Desc: 执行编译前需要对编译环境和源码进行必要的准备
+
+main() {
+    local _main_ret=0
+
+    echo "do configure..."
+
+    return ${_main_ret}
+}
+
+main

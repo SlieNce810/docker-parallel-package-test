@@ -1,0 +1,74 @@
+TESTSUITE
+suite-name: yum-ci-pkg-test
+suite-start-time: 1715397065692
+suite-end-time: 1715397317722
+
+TESTCASE
+case-name: sys-test-pkg-install-all
+case-id: 20240511-110610-637306408
+case-type: case-type
+case-level: 3
+case-label: 
+case-steps: 执行全量软件包安装
+case-result-id: sys-test-pkg-install-all-result
+case-start-time: 1715397065779
+TESTCASE
+case-name: get-pkgs-list
+case-id: 20230907-161959-827746351
+case-type: case-type
+case-level: 3
+case-label: 
+case-steps: 1: 获取所有未安装的软件包列表，并保存到uninstall-pkgs.list文件中
+case-result-id: get-pkgs-list-result
+case-start-time: 1715397065858
+case-result: PASS
+case-end-time: 1715397090471
+
+TESTCASE
+case-name: sys-test-pkg-install-all
+case-id: 20240511-110610-637306408
+case-type: case-type
+case-level: 3
+case-label: 
+case-steps: 执行全量软件包安装
+case-result-id: sys-test-pkg-install-all-result
+case-start-time: 1715397304146
+TESTCASE
+case-name: get-pkgs-list
+case-id: 20230907-161959-827746351
+case-type: case-type
+case-level: 3
+case-label: 
+case-steps: 1: 获取所有未安装的软件包列表，并保存到uninstall-pkgs.list文件中
+case-result-id: get-pkgs-list-result
+case-start-time: 1715397304224
+case-result: PASS
+case-end-time: 1715397307841
+
+case-result: FAIL
+case-end-time: 1715397317719
+
+TESTCASE
+case-name: command-execute-whitelist
+case-id: 20221027-172920-136492094
+case-type: case-type
+case-level: 3
+case-label: 
+case-steps: 1: 获取当前repo list和对应的基线
+case-result-id: command-execute-whitelist-result
+case-start-time: 1762325798471
+case-result: FAIL
+case-end-time: 1762325817030
+
+TESTCASE
+case-name: command-execute-whitelist
+case-id: 20221027-172920-136492094
+case-type: case-type
+case-level: 3
+case-label: 
+case-steps: 1: 获取当前repo list和对应的基线
+case-result-id: command-execute-whitelist-result
+case-start-time: 1762325883136
+case-result: FAIL
+case-end-time: 1762325928634
+

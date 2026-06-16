@@ -1,0 +1,4 @@
+#repo_ID    def-stat pack-stat type
+AppStream   enabled  ts-pack   bin
+BaseOS      enabled  ts-pack   bin
+EPOL        enabled  ts-pack   bin

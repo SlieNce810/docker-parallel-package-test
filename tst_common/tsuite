@@ -1,0 +1,23 @@
+#!/bin/bash
+# 测试套管理工具
+# 详细信息参考wiki: https://iwiki.woa.com/p/1513482298
+
+[ -z "${TST_TS_TOPDIR}" ] && TST_TS_TOPDIR=$(realpath "$(dirname "$0")")
+export TST_TS_TOPDIR
+[ -z "${TST_RUN_DATATIME}" ] && TST_RUN_DATATIME=$(date '+%Y%m%d%H%M%S')
+export TST_RUN_DATATIME
+[ -z "${TST_TS_ORI_CWD}" ] && TST_TS_ORI_CWD="$(pwd)"
+export TST_TS_ORI_CWD
+
+if [ -f "$TST_TS_TOPDIR/tst_common/lib/tsuite_func.sh" ]; then
+    # shellcheck disable=SC1091
+    source "$TST_TS_TOPDIR/tst_common/lib/tsuite_func.sh"
+elif [ -f "$TST_TS_TOPDIR/lib/tsuite_func.sh" ]; then
+    # shellcheck disable=SC1091
+    source "$TST_TS_TOPDIR/lib/tsuite_func.sh"
+else
+    echo "can't find the tsuite_func.sh file"
+    exit 1
+fi
+
+tsuite_main "$@"

@@ -1,0 +1,4 @@
+# repo-ID                     def-stat pack-stat type
+debuginfo                     disabled ts-pack   bin
+Package                       enabled  ts-pack   bin
+Source                        disabled ts-pack   src

@@ -1,0 +1,51 @@
+#!/bin/bash
+# Time: 2024-11-15 11:10:12
+# Desc: 公共configure
+
+try_install_packages() {
+    local _try_install_packages_ret=0
+    local _packages_list=""
+
+    type which >/dev/null 2>&1 || _packages_list="${_packages_list} which"
+    type gcc >/dev/null 2>&1 || _packages_list="${_packages_list} gcc"
+    type make >/dev/null 2>&1 || _packages_list="${_packages_list} make"
+
+    if [ -n "${_packages_list}" ]; then
+        if [ "$(whoami)" != "root" ]; then
+            echo "install packages has to be run with superuser privileges:"
+            echo "    yum install -y ${_packages_list}"
+            _try_install_packages_ret=1
+        else
+            # shellcheck disable=SC2086
+            yum install -y ${_packages_list} || _try_install_packages_ret=1
+        fi
+    fi
+
+    if type gcc >/dev/null 2>&1; then
+        if [ "$(gcc -v 2>&1 | grep "gcc version" | grep -wo "[0-9]\+" | head -n 1)" -lt 7 ]; then
+            # gcc版本太低需要升级
+            if [ "$(whoami)" != "root" ]; then
+                echo "    yum --skip-broken install -y tlinux-release-gcc-update tlinux-release-gcc8"
+                echo "    yum install -y gcc"
+                echo "    yum --skip-broken update -y elfutils binutils glibc libatomic libgfortran gcc"
+            else
+                yum --skip-broken install -y tlinux-release-gcc-update tlinux-release-gcc8
+                yum install -y gcc
+                yum --skip-broken update -y elfutils binutils glibc libatomic libgfortran gcc
+            fi
+        fi
+        [ "$(gcc -v 2>&1 | grep "gcc version" | grep -wo "[0-9]\+" | head -n 1)" -lt 7 ] && _try_install_packages_ret=1
+    fi
+
+    return ${_try_install_packages_ret}
+}
+
+main() {
+    local _main_ret=0
+
+    try_install_packages || _main_ret=1
+
+    return ${_main_ret}
+}
+
+main "$@"

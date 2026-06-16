@@ -1,0 +1,204 @@
+# tapd:https://tapd.woa.com/69990237/bugtrace/bugs/view?bug_id=1069990237111031513
+postgresql-odbc-tests.x86_64
+postgresql-private-devel.x86_64
+postgresql-server-devel.x86_64
+postgresql-static.x86_64
+postgresql-test.x86_64
+podman-docker.noarch
+podman-tests.x86_64
+podman.x86_64
+libev-libevent-devel.x86_64
+bitmap-console-opentype-fonts.noarch
+bitmap-fangsongti-opentype-fonts.noarch
+bitmap-fixed-opentype-fonts.noarch
+bitmap-lucida-typewriter-opentype-fonts.noarch
+bitmap-opentype-fonts-compat.noarch
+tog-pegasus-devel.x86_64
+tog-pegasus-libs.x86_64
+tog-pegasus-test.x86_64
+tog-pegasus.x86_64
+mysql-devel.x86_64
+mysql-server.x86_64
+mysql-test.x86_64
+mysql.x86_64
+minizip-ng-devel.x86_64
+maven-local-openjdk17.noarch
+maven-local-openjdk8.noarch
+maven-openjdk11.noarch
+maven-openjdk8.noarch
+ebtables-services.x86_64
+brltty-minimal.x86_64
+
+package bitmap-console-fonts-0.3-5.ocs23.noarch from EPOL conflicts with bitmap-console-opentype-fonts provided by bitmap-console-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-console-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-console-opentype-fonts provided by bitmap-console-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-console-fonts-0.3-6.ocs23.noarch from @System conflicts with bitmap-console-opentype-fonts provided by bitmap-console-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-console-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-console-fonts provided by bitmap-console-fonts-0.3-5.ocs23.noarch from EPOL
+package bitmap-console-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-console-fonts provided by bitmap-console-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-console-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-console-fonts provided by bitmap-console-fonts-0.3-6.ocs23.noarch from @System
+package bitmap-fangsongti-fonts-0.3-5.ocs23.noarch from EPOL conflicts with bitmap-fangsongti-opentype-fonts provided by bitmap-fangsongti-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-fangsongti-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fangsongti-opentype-fonts provided by bitmap-fangsongti-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-fangsongti-fonts-0.3-6.ocs23.noarch from @System conflicts with bitmap-fangsongti-opentype-fonts provided by bitmap-fangsongti-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-fangsongti-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fangsongti-fonts provided by bitmap-fangsongti-fonts-0.3-5.ocs23.noarch from EPOL
+package bitmap-fangsongti-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fangsongti-fonts provided by bitmap-fangsongti-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-fangsongti-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fangsongti-fonts provided by bitmap-fangsongti-fonts-0.3-6.ocs23.noarch from @System
+package bitmap-fixed-fonts-0.3-5.ocs23.noarch from EPOL conflicts with bitmap-fixed-opentype-fonts provided by bitmap-fixed-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-fixed-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fixed-opentype-fonts provided by bitmap-fixed-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-fixed-fonts-0.3-6.ocs23.noarch from @System conflicts with bitmap-fixed-opentype-fonts provided by bitmap-fixed-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-fixed-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fixed-fonts provided by bitmap-fixed-fonts-0.3-5.ocs23.noarch from EPOL
+package bitmap-fixed-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fixed-fonts provided by bitmap-fixed-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-fixed-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fixed-fonts provided by bitmap-fixed-fonts-0.3-6.ocs23.noarch from @System
+package bitmap-fonts-compat-0.3-5.ocs23.noarch from EPOL conflicts with bitmap-opentype-fonts-compat provided by bitmap-opentype-fonts-compat-0.3-6.ocs23.noarch from EPOL
+package bitmap-fonts-compat-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-opentype-fonts-compat provided by bitmap-opentype-fonts-compat-0.3-6.ocs23.noarch from EPOL
+package bitmap-fonts-compat-0.3-6.ocs23.noarch from @System conflicts with bitmap-opentype-fonts-compat provided by bitmap-opentype-fonts-compat-0.3-6.ocs23.noarch from EPOL
+package bitmap-lucida-typewriter-fonts-0.3-5.ocs23.noarch from EPOL conflicts with bitmap-lucida-typewriter-opentype-fonts provided by bitmap-lucida-typewriter-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-lucida-typewriter-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-lucida-typewriter-opentype-fonts provided by bitmap-lucida-typewriter-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-lucida-typewriter-fonts-0.3-6.ocs23.noarch from @System conflicts with bitmap-lucida-typewriter-opentype-fonts provided by bitmap-lucida-typewriter-opentype-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-lucida-typewriter-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-lucida-typewriter-fonts provided by bitmap-lucida-typewriter-fonts-0.3-5.ocs23.noarch from EPOL
+package bitmap-lucida-typewriter-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-lucida-typewriter-fonts provided by bitmap-lucida-typewriter-fonts-0.3-6.ocs23.noarch from EPOL
+package bitmap-lucida-typewriter-opentype-fonts-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-lucida-typewriter-fonts provided by bitmap-lucida-typewriter-fonts-0.3-6.ocs23.noarch from @System
+package bitmap-opentype-fonts-compat-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fonts-compat provided by bitmap-fonts-compat-0.3-5.ocs23.noarch from EPOL
+package bitmap-opentype-fonts-compat-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fonts-compat provided by bitmap-fonts-compat-0.3-6.ocs23.noarch from EPOL
+package bitmap-opentype-fonts-compat-0.3-6.ocs23.noarch from EPOL conflicts with bitmap-fonts-compat provided by bitmap-fonts-compat-0.3-6.ocs23.noarch from @System
+package brltty-6.6-4.ocs23.x86_64 from AppStream conflicts with brltty-minimal provided by brltty-minimal-6.6-5.ocs23.x86_64 from AppStream
+package brltty-6.6-5.ocs23.x86_64 from AppStream conflicts with brltty-minimal provided by brltty-minimal-6.6-5.ocs23.x86_64 from AppStream
+package brltty-6.6-5.ocs23.x86_64 from @System conflicts with brltty-minimal provided by brltty-minimal-6.6-5.ocs23.x86_64 from AppStream
+package brltty-minimal-6.6-5.ocs23.x86_64 from AppStream conflicts with brltty provided by brltty-6.6-4.ocs23.x86_64 from AppStream
+package brltty-minimal-6.6-5.ocs23.x86_64 from AppStream conflicts with brltty provided by brltty-6.6-5.ocs23.x86_64 from AppStream
+package brltty-minimal-6.6-5.ocs23.x86_64 from AppStream conflicts with brltty provided by brltty-6.6-5.ocs23.x86_64 from @System
+package emacs-cython3-mode-3.0.2-4.ocs23.noarch from AppStream conflicts with emacs-cython-mode < 3 provided by emacs-cython-mode-0.29.36-2.ocs23.noarch from AppStream
+package emacs-cython3-mode-3.0.2-4.ocs23.noarch from AppStream conflicts with emacs-cython-mode < 3 provided by emacs-cython-mode-0.29.36-4.ocs23.noarch from AppStream
+package emacs-cython3-mode-3.0.2-4.ocs23.noarch from AppStream conflicts with emacs-cython-mode < 3 provided by emacs-cython-mode-0.29.36-4.ocs23.noarch from @System
+package libcmpiCppImpl0-2.0.3-5.ocs23.x86_64 from AppStream conflicts with tog-pegasus-libs provided by tog-pegasus-libs-2.14.1-5.ocs23.x86_64 from AppStream
+package libcmpiCppImpl0-2.0.3-5.ocs23.x86_64 from @System conflicts with tog-pegasus-libs provided by tog-pegasus-libs-2.14.1-5.ocs23.x86_64 from AppStream
+package libev-libevent-devel-4.33-5.ocs23.x86_64 from AppStream conflicts with libevent-devel provided by libevent-devel-2.1.12-4.ocs23.x86_64 from AppStream
+package libev-libevent-devel-4.33-5.ocs23.x86_64 from AppStream conflicts with libevent-devel provided by libevent-devel-2.1.12-4.ocs23.x86_64 from @System
+package libpq-15.3-3.ocs23.x86_64 from AppStream conflicts with OpenTenBase provided by OpenTenBase-2.5.0-3.ocs23.x86_64 from EPOL
+package libpq-devel-15.3-3.ocs23.x86_64 from AppStream conflicts with postgresql-private-devel provided by postgresql-private-devel-15.4-2.ocs23.x86_64 from AppStream
+package libpq-devel-15.3-3.ocs23.x86_64 from AppStream conflicts with postgresql-private-devel provided by postgresql-private-devel-15.4-3.ocs23.x86_64 from AppStream
+package libpq-devel-15.3-3.ocs23.x86_64 from AppStream conflicts with postgresql-private-devel provided by postgresql-private-devel-15.5-1.ocs23.x86_64 from AppStream
+package libpq-devel-15.3-3.ocs23.x86_64 from @System conflicts with postgresql-private-devel provided by postgresql-private-devel-15.4-2.ocs23.x86_64 from AppStream
+package libpq-devel-15.3-3.ocs23.x86_64 from @System conflicts with postgresql-private-devel provided by postgresql-private-devel-15.4-3.ocs23.x86_64 from AppStream
+package libpq-devel-15.3-3.ocs23.x86_64 from @System conflicts with postgresql-private-devel provided by postgresql-private-devel-15.5-1.ocs23.x86_64 from AppStream
+package mariadb-10.11.4-4.ocs23.x86_64 from AppStream conflicts with mysql provided by mysql-8.0.35-1.ocs23.x86_64 from AppStream
+package mariadb-10.11.4-4.ocs23.x86_64 from @System conflicts with mysql provided by mysql-8.0.35-1.ocs23.x86_64 from AppStream
+package mariadb-devel-10.11.4-4.ocs23.x86_64 from AppStream conflicts with mysql-devel provided by mysql-devel-8.0.35-1.ocs23.x86_64 from AppStream
+package mariadb-devel-10.11.4-4.ocs23.x86_64 from @System conflicts with mysql-devel provided by mysql-devel-8.0.35-1.ocs23.x86_64 from AppStream
+package mariadb-server-utils-10.11.4-4.ocs23.x86_64 from AppStream conflicts with mysql-server provided by mysql-server-8.0.35-1.ocs23.x86_64 from AppStream
+package mariadb-server-utils-10.11.4-4.ocs23.x86_64 from @System conflicts with mysql-server provided by mysql-server-8.0.35-1.ocs23.x86_64 from AppStream
+package mariadb-test-10.11.4-4.ocs23.x86_64 from AppStream conflicts with mysql-test provided by mysql-test-8.0.35-1.ocs23.x86_64 from AppStream
+package mariadb-test-10.11.4-4.ocs23.x86_64 from @System conflicts with mysql-test provided by mysql-test-8.0.35-1.ocs23.x86_64 from AppStream
+package maven-local-openjdk11-6.1.0-7.ocs23.noarch from AppStream conflicts with maven-local-openjdk17 provided by maven-local-openjdk17-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk11-6.1.0-7.ocs23.noarch from AppStream conflicts with maven-local-openjdk8 provided by maven-local-openjdk8-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk11-6.1.0-8.ocs23.noarch from AppStream conflicts with maven-local-openjdk17 provided by maven-local-openjdk17-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk11-6.1.0-8.ocs23.noarch from AppStream conflicts with maven-local-openjdk8 provided by maven-local-openjdk8-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk11-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk17 provided by maven-local-openjdk17-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk11-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk8 provided by maven-local-openjdk8-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk11-6.1.0-9.ocs23.noarch from @System conflicts with maven-local-openjdk17 provided by maven-local-openjdk17-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk11-6.1.0-9.ocs23.noarch from @System conflicts with maven-local-openjdk8 provided by maven-local-openjdk8-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk17-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk11 provided by maven-local-openjdk11-6.1.0-7.ocs23.noarch from AppStream
+package maven-local-openjdk17-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk11 provided by maven-local-openjdk11-6.1.0-8.ocs23.noarch from AppStream
+package maven-local-openjdk17-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk11 provided by maven-local-openjdk11-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk17-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk11 provided by maven-local-openjdk11-6.1.0-9.ocs23.noarch from @System
+package maven-local-openjdk8-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk11 provided by maven-local-openjdk11-6.1.0-7.ocs23.noarch from AppStream
+package maven-local-openjdk8-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk11 provided by maven-local-openjdk11-6.1.0-8.ocs23.noarch from AppStream
+package maven-local-openjdk8-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk11 provided by maven-local-openjdk11-6.1.0-9.ocs23.noarch from AppStream
+package maven-local-openjdk8-6.1.0-9.ocs23.noarch from AppStream conflicts with maven-local-openjdk11 provided by maven-local-openjdk11-6.1.0-9.ocs23.noarch from @System
+package maven-openjdk11-3.8.6-8.ocs23.noarch from AppStream conflicts with maven-jdk-binding-17 provided by maven-openjdk17-3.8.6-8.ocs23.noarch from AppStream
+package maven-openjdk11-3.8.6-8.ocs23.noarch from AppStream conflicts with maven-jdk-binding-17 provided by maven-openjdk17-3.8.6-8.ocs23.noarch from @System
+package maven-openjdk17-3.8.6-8.ocs23.noarch from AppStream conflicts with maven-jdk-binding-11 provided by maven-openjdk11-3.8.6-8.ocs23.noarch from AppStream
+package maven-openjdk17-3.8.6-8.ocs23.noarch from AppStream conflicts with maven-jdk-binding-8 provided by maven-openjdk8-3.8.6-8.ocs23.noarch from AppStream
+package maven-openjdk17-3.8.6-8.ocs23.noarch from @System conflicts with maven-jdk-binding-11 provided by maven-openjdk11-3.8.6-8.ocs23.noarch from AppStream
+package maven-openjdk17-3.8.6-8.ocs23.noarch from @System conflicts with maven-jdk-binding-8 provided by maven-openjdk8-3.8.6-8.ocs23.noarch from AppStream
+package maven-openjdk8-3.8.6-8.ocs23.noarch from AppStream conflicts with maven-jdk-binding-17 provided by maven-openjdk17-3.8.6-8.ocs23.noarch from AppStream
+package maven-openjdk8-3.8.6-8.ocs23.noarch from AppStream conflicts with maven-jdk-binding-17 provided by maven-openjdk17-3.8.6-8.ocs23.noarch from @System
+package minizip-compat-1.2.13-4.ocs23.x86_64 from AppStream conflicts with minizip-ng provided by minizip-ng-3.0.7-3.ocs23.x86_64 from EPOL
+package minizip-compat-1.2.13-4.ocs23.x86_64 from AppStream conflicts with minizip-ng provided by minizip-ng-3.0.7-4.ocs23.x86_64 from EPOL
+package minizip-compat-1.2.13-4.ocs23.x86_64 from AppStream conflicts with minizip-ng provided by minizip-ng-4.0.3-1.ocs23.x86_64 from EPOL
+package minizip-compat-1.2.13-4.ocs23.x86_64 from AppStream conflicts with minizip-ng provided by minizip-ng-4.0.3-2.ocs23.x86_64 from EPOL
+package minizip-compat-1.2.13-4.ocs23.x86_64 from AppStream conflicts with minizip-ng provided by minizip-ng-4.0.3-2.ocs23.x86_64 from @System
+package minizip-ng-4.0.3-2.ocs23.x86_64 from EPOL conflicts with minizip-compat provided by minizip-compat-1.2.13-4.ocs23.x86_64 from AppStream
+package minizip-ng-4.0.3-2.ocs23.x86_64 from @System conflicts with minizip-compat provided by minizip-compat-1.2.13-4.ocs23.x86_64 from AppStream
+package moby-24.0.5-3.ocs23.x86_64 from AppStream conflicts with podman-docker provided by podman-docker-4.5.1-4.ocs23.noarch from EPOL
+package moby-24.0.5-4.ocs23.x86_64 from AppStream conflicts with podman-docker provided by podman-docker-4.5.1-4.ocs23.noarch from EPOL
+package moby-24.0.5-5.ocs23.x86_64 from AppStream conflicts with podman-docker provided by podman-docker-4.5.1-4.ocs23.noarch from EPOL
+package moby-24.0.5-6.ocs23.x86_64 from AppStream conflicts with podman-docker provided by podman-docker-4.5.1-4.ocs23.noarch from EPOL
+package moby-25.0.3-1.ocs23.x86_64 from AppStream conflicts with podman-docker provided by podman-docker-4.5.1-4.ocs23.noarch from EPOL
+package moby-25.0.3-1.ocs23.x86_64 from @System conflicts with podman-docker provided by podman-docker-4.5.1-4.ocs23.noarch from EPOL
+package mysql-8.0.35-1.ocs23.x86_64 from AppStream conflicts with mariadb provided by mariadb-10.11.4-4.ocs23.x86_64 from AppStream
+package mysql-8.0.35-1.ocs23.x86_64 from AppStream conflicts with mariadb provided by mariadb-10.11.4-4.ocs23.x86_64 from @System
+package mysql-devel-8.0.35-1.ocs23.x86_64 from AppStream conflicts with mariadb-devel provided by mariadb-devel-10.11.4-4.ocs23.x86_64 from AppStream
+package mysql-devel-8.0.35-1.ocs23.x86_64 from AppStream conflicts with mariadb-devel provided by mariadb-devel-10.11.4-4.ocs23.x86_64 from @System
+package mysql-test-8.0.35-1.ocs23.x86_64 from AppStream conflicts with mariadb-test provided by mariadb-test-10.11.4-4.ocs23.x86_64 from AppStream
+package mysql-test-8.0.35-1.ocs23.x86_64 from AppStream conflicts with mariadb-test provided by mariadb-test-10.11.4-4.ocs23.x86_64 from @System
+package OpenTenBase-2.5.0-3.ocs23.x86_64 from EPOL conflicts with libpq provided by libpq-15.3-2.ocs23.x86_64 from AppStream
+package OpenTenBase-2.5.0-3.ocs23.x86_64 from EPOL conflicts with libpq provided by libpq-15.3-2.ocs23.x86_64 from @System
+package OpenTenBase-2.5.0-3.ocs23.x86_64 from EPOL conflicts with libpq provided by libpq-15.3-3.ocs23.x86_64 from AppStream
+package pipewire-pulseaudio-0.3.85-6.ocs23.x86_64 from AppStream conflicts with pulseaudio provided by pulseaudio-16.1-3.ocs23.x86_64 from AppStream
+package pipewire-pulseaudio-0.3.85-6.ocs23.x86_64 from AppStream conflicts with pulseaudio provided by pulseaudio-16.1-4.ocs23.x86_64 from AppStream
+package pipewire-pulseaudio-0.3.85-7.ocs23.x86_64 from AppStream conflicts with pulseaudio provided by pulseaudio-16.1-3.ocs23.x86_64 from AppStream
+package pipewire-pulseaudio-0.3.85-7.ocs23.x86_64 from AppStream conflicts with pulseaudio provided by pulseaudio-16.1-4.ocs23.x86_64 from AppStream
+package pipewire-pulseaudio-0.3.85-8.ocs23.x86_64 from AppStream conflicts with pulseaudio provided by pulseaudio-16.1-3.ocs23.x86_64 from AppStream
+package pipewire-pulseaudio-0.3.85-8.ocs23.x86_64 from AppStream conflicts with pulseaudio provided by pulseaudio-16.1-4.ocs23.x86_64 from AppStream
+package pipewire-pulseaudio-0.3.85-8.ocs23.x86_64 from @System conflicts with pulseaudio provided by pulseaudio-16.1-3.ocs23.x86_64 from AppStream
+package pipewire-pulseaudio-0.3.85-8.ocs23.x86_64 from @System conflicts with pulseaudio provided by pulseaudio-16.1-4.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker-ce provided by moby-24.0.5-3.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker-ce provided by moby-24.0.5-4.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker-ce provided by moby-24.0.5-5.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker-ce provided by moby-24.0.5-6.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker-ce provided by moby-25.0.3-1.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker-ce provided by moby-25.0.3-1.ocs23.x86_64 from @System
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker provided by moby-24.0.5-3.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker provided by moby-24.0.5-4.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker provided by moby-24.0.5-5.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker provided by moby-24.0.5-6.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker provided by moby-25.0.3-1.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with docker provided by moby-25.0.3-1.ocs23.x86_64 from @System
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with moby provided by moby-24.0.5-3.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with moby provided by moby-24.0.5-4.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with moby provided by moby-24.0.5-5.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with moby provided by moby-24.0.5-6.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with moby provided by moby-25.0.3-1.ocs23.x86_64 from AppStream
+package podman-docker-4.5.1-4.ocs23.noarch from EPOL conflicts with moby provided by moby-25.0.3-1.ocs23.x86_64 from @System
+package postgresql-private-devel-15.4-2.ocs23.x86_64 from AppStream conflicts with libpq-devel provided by libpq-devel-15.3-2.ocs23.x86_64 from AppStream
+package postgresql-private-devel-15.4-2.ocs23.x86_64 from AppStream conflicts with libpq-devel provided by libpq-devel-15.3-3.ocs23.x86_64 from AppStream
+package postgresql-private-devel-15.4-2.ocs23.x86_64 from AppStream conflicts with libpq-devel provided by libpq-devel-15.3-3.ocs23.x86_64 from @System
+package postgresql-private-devel-15.4-3.ocs23.x86_64 from AppStream conflicts with libpq-devel provided by libpq-devel-15.3-2.ocs23.x86_64 from AppStream
+package postgresql-private-devel-15.4-3.ocs23.x86_64 from AppStream conflicts with libpq-devel provided by libpq-devel-15.3-3.ocs23.x86_64 from AppStream
+package postgresql-private-devel-15.4-3.ocs23.x86_64 from AppStream conflicts with libpq-devel provided by libpq-devel-15.3-3.ocs23.x86_64 from @System
+package postgresql-private-devel-15.5-1.ocs23.x86_64 from AppStream conflicts with libpq-devel provided by libpq-devel-15.3-2.ocs23.x86_64 from AppStream
+package postgresql-private-devel-15.5-1.ocs23.x86_64 from AppStream conflicts with libpq-devel provided by libpq-devel-15.3-3.ocs23.x86_64 from AppStream
+package postgresql-private-devel-15.5-1.ocs23.x86_64 from AppStream conflicts with libpq-devel provided by libpq-devel-15.3-3.ocs23.x86_64 from @System
+package python3-Cython3-3.0.2-4.ocs23.x86_64 from AppStream conflicts with python-Cython < 3 provided by python3-Cython-0.29.36-4.ocs23.x86_64 from AppStream
+package python3-Cython3-3.0.2-4.ocs23.x86_64 from AppStream conflicts with python-Cython < 3 provided by python3-Cython-0.29.36-4.ocs23.x86_64 from @System
+package python3-protobuf-24.2-2.ocs23.noarch from AppStream conflicts with protobuf-compiler < 24.2 provided by protobuf-compiler-3.21.12-2.ocs23.x86_64 from AppStream
+package python3-protobuf-24.2-2.ocs23.noarch from @System conflicts with protobuf-compiler < 24.2 provided by protobuf-compiler-3.21.12-2.ocs23.x86_64 from AppStream
+package rustfmt-1.71.0-2.ocs23.x86_64 from AppStream conflicts with rustup provided by rustup-1.26.0-2.ocs23.x86_64 from EPOL
+package rustfmt-1.71.0-3.ocs23.x86_64 from AppStream conflicts with rustup provided by rustup-1.26.0-2.ocs23.x86_64 from EPOL
+package rustfmt-1.72.0-1.ocs23.x86_64 from AppStream conflicts with rustup provided by rustup-1.26.0-2.ocs23.x86_64 from EPOL
+package rustfmt-1.73.0-1.ocs23.x86_64 from AppStream conflicts with rustup provided by rustup-1.26.0-2.ocs23.x86_64 from EPOL
+package rustfmt-1.74.0-1.ocs23.x86_64 from AppStream conflicts with rustup provided by rustup-1.26.0-2.ocs23.x86_64 from EPOL
+package rustfmt-1.74.1-1.ocs23.x86_64 from AppStream conflicts with rustup provided by rustup-1.26.0-2.ocs23.x86_64 from EPOL
+package rustfmt-1.75.0-1.ocs23.x86_64 from AppStream conflicts with rustup provided by rustup-1.26.0-2.ocs23.x86_64 from EPOL
+package rustfmt-1.75.0-2.ocs23.x86_64 from AppStream conflicts with rustup provided by rustup-1.26.0-2.ocs23.x86_64 from EPOL
+package rustfmt-1.75.0-2.ocs23.x86_64 from @System conflicts with rustup provided by rustup-1.26.0-2.ocs23.x86_64 from EPOL
+package rustup-1.26.0-2.ocs23.x86_64 from EPOL conflicts with rustfmt provided by rustfmt-1.71.0-2.ocs23.x86_64 from AppStream
+package rustup-1.26.0-2.ocs23.x86_64 from EPOL conflicts with rustfmt provided by rustfmt-1.71.0-3.ocs23.x86_64 from AppStream
+package rustup-1.26.0-2.ocs23.x86_64 from EPOL conflicts with rustfmt provided by rustfmt-1.72.0-1.ocs23.x86_64 from AppStream
+package rustup-1.26.0-2.ocs23.x86_64 from EPOL conflicts with rustfmt provided by rustfmt-1.73.0-1.ocs23.x86_64 from AppStream
+package rustup-1.26.0-2.ocs23.x86_64 from EPOL conflicts with rustfmt provided by rustfmt-1.74.0-1.ocs23.x86_64 from AppStream
+package rustup-1.26.0-2.ocs23.x86_64 from EPOL conflicts with rustfmt provided by rustfmt-1.74.1-1.ocs23.x86_64 from AppStream
+package rustup-1.26.0-2.ocs23.x86_64 from EPOL conflicts with rustfmt provided by rustfmt-1.75.0-1.ocs23.x86_64 from AppStream
+package rustup-1.26.0-2.ocs23.x86_64 from EPOL conflicts with rustfmt provided by rustfmt-1.75.0-2.ocs23.x86_64 from AppStream
+package rustup-1.26.0-2.ocs23.x86_64 from EPOL conflicts with rustfmt provided by rustfmt-1.75.0-2.ocs23.x86_64 from @System
+package sddm-wayland-generic-0.20.0-1.ocs23.noarch from EPOL conflicts with sddm-greeter-displayserver provided by sddm-x11-0.20.0-1.ocs23.noarch from EPOL
+package sddm-wayland-generic-0.20.0-1.ocs23.noarch from @System conflicts with sddm-greeter-displayserver provided by sddm-x11-0.20.0-1.ocs23.noarch from EPOL
+package sddm-x11-0.20.0-1.ocs23.noarch from EPOL conflicts with sddm-greeter-displayserver provided by sddm-wayland-generic-0.20.0-1.ocs23.noarch from EPOL
+package sddm-x11-0.20.0-1.ocs23.noarch from EPOL conflicts with sddm-greeter-displayserver provided by sddm-wayland-generic-0.20.0-1.ocs23.noarch from @System
+package tog-pegasus-libs-2.14.1-5.ocs23.x86_64 from AppStream conflicts with libcmpiCppImpl0 provided by libcmpiCppImpl0-2.0.3-5.ocs23.x86_64 from AppStream
+package tog-pegasus-libs-2.14.1-5.ocs23.x86_64 from AppStream conflicts with libcmpiCppImpl0 provided by libcmpiCppImpl0-2.0.3-5.ocs23.x86_64 from @System
+package ucs-miscfixed-fonts-0.3-4.ocs23.noarch from AppStream conflicts with ucs-miscfixed-opentype-fonts provided by ucs-miscfixed-opentype-fonts-0.3-5.ocs23.noarch from AppStream
+package ucs-miscfixed-fonts-0.3-5.ocs23.noarch from AppStream conflicts with ucs-miscfixed-opentype-fonts provided by ucs-miscfixed-opentype-fonts-0.3-5.ocs23.noarch from AppStream
+package ucs-miscfixed-fonts-0.3-5.ocs23.noarch from @System conflicts with ucs-miscfixed-opentype-fonts provided by ucs-miscfixed-opentype-fonts-0.3-5.ocs23.noarch from AppStream
+package ucs-miscfixed-opentype-fonts-0.3-5.ocs23.noarch from AppStream conflicts with ucs-miscfixed-fonts provided by ucs-miscfixed-fonts-0.3-4.ocs23.noarch from AppStream
+package ucs-miscfixed-opentype-fonts-0.3-5.ocs23.noarch from AppStream conflicts with ucs-miscfixed-fonts provided by ucs-miscfixed-fonts-0.3-5.ocs23.noarch from AppStream
+package ucs-miscfixed-opentype-fonts-0.3-5.ocs23.noarch from AppStream conflicts with ucs-miscfixed-fonts provided by ucs-miscfixed-fonts-0.3-5.ocs23.noarch from @System
