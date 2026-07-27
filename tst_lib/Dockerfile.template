@@ -1,0 +1,20 @@
+# Dockerfile 模板：基于 OpenCloudOS 的软件包测试镜像
+# 运行时通过 sed 替换 {{BASE_IMAGE}} 为实际的基础镜像
+#
+# 预装工具说明：
+#   - strace    : 用于 test_command_execute() 跟踪 ELF exec 调用来判定可执行性
+#   - file      : 识别文件类型（ELF/script/text），命令测试阶段必须
+#   - coreutils : realpath 等命令，命令测试阶段必须
+#   - gawk      : 脚本中 awk 用于文本处理
+#   - systemd   : 提供 /sbin/init 与 systemctl，启用 --service-test 时容器内可运行
+#                 systemd 服务（start/is-active/stop）。默认(不启用服务测试)时不启动 init，
+#                 不影响命令测试路径。这是"带 init 的镜像"方案(见需求4)。
+#
+# 构建命令（由 ts_docker.sh 自动执行）：
+#   sed 's|{{BASE_IMAGE}}|opencloudos/opencloudos9-minimal|' Dockerfile.template | docker build -t ocs-pkg-test:latest -
+
+FROM {{BASE_IMAGE}}
+
+RUN yum install -y strace file coreutils gawk systemd && yum clean all
+
+CMD ["/bin/bash"]

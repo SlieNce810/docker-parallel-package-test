@@ -6,6 +6,8 @@
 
 # source自己定义的其他公共函数
 source "${TST_TS_TOPDIR}/tst_lib/other_common.sh" || exit 1
+# 复用共享命令判定策略（偏差A：消除与 runner_in_container.sh 的重复/漂移）
+source "${TST_TS_TOPDIR}/tst_lib/ts_cmd_check.sh" || exit 1
 
 ts_setup() {
     msg "this is ts_setup"
@@ -564,64 +566,12 @@ test_command_execute() {
         msg "$index / $nr_command : $(ls --full-time -l "$test_command")"
         [ -z "$test_command" ] && continue
 
-        # 设置core dump路径，用来判断命令是否生成了core文件
-        echo "$tmpdir/${index}.core" >/proc/sys/kernel/core_pattern
-
-        # 先尝试执行命令，成功则通过
-        if timeout -s SIGKILL 1 "$test_command" --help >"$tmpdir/${index}.log" 2>&1; then
-            # 如果有core文件生成，则表示执行失败
-            if [ "$(find "$tmpdir" -name "${index}.core*" | wc -l)" -ne 0 ]; then
-                msg "AAA $index command: $test_command core dump, execute fail"
-                test_flag_ce=$((test_flag_ce + 1))
-            else
-                msg "BBB $index command: $test_command execute success"
-            fi
-        elif timeout -s SIGKILL 1 "$test_command" --version >>"$tmpdir/${index}.log" 2>&1; then
-            # 如果有core文件生成，则表示执行失败
-            if [ "$(find "$tmpdir" -name "${index}.core*" | wc -l)" -ne 0 ]; then
-                msg "CCC $index command: $test_command core dump, execute fail"
-                test_flag_ce=$((test_flag_ce + 1))
-            else
-                msg "DDD $index command: $test_command execute success"
-            fi
-        # 如果有core文件生成，则表示执行失败
-        elif [ "$(find "$tmpdir" -name "${index}.core*" | wc -l)" -ne 0 ]; then
-            msg "EEE $index command: $test_command core dump, execute fail"
-            test_flag_ce=$((test_flag_ce + 1))
-        # 如果执行时缺库，则表示执行失败
-        elif grep "error while loading shared libraries" "$tmpdir/${index}.log"; then
-            msg "FFF $index command: $test_command load library fail"
-            cat "$tmpdir/${index}.help"
-            test_flag_ce=$((test_flag_ce + 1))
-        # 有的软链接对应的文件不存在
-        elif ! realpath "$test_command" >/dev/null 2>&1; then
-            msg "GGG $index command: $test_command realpath fail"
-            test_flag_ce=$((test_flag_ce + 1))
-        # elf文件如果可以正常exec，则表示执行成功
-        elif file "$(realpath "$test_command")" 2>&1 | grep -qw ELF; then
-            if timeout -s SIGKILL 1 strace "$test_command" --help 2>&1 | head -n 1 | grep -q "^exec.* = 0$"; then
-                msg "HHH $index command: $test_command execute success"
-            else
-                msg "III $index command: $test_command execute fail"
-                test_flag_ce=$((test_flag_ce + 1))
-            fi
-        elif timeout -s SIGKILL 1 "$test_command" >>"$tmpdir/${index}.log" 2>&1; then
-            # 如果有core文件生成，则表示执行失败
-            if [ "$(find "$tmpdir" -name "${index}.core*" | wc -l)" -ne 0 ]; then
-                msg "JJJ $index command: $test_command core dump, execute fail"
-                test_flag_ce=$((test_flag_ce + 1))
-                continue
-            else
-                msg "KKK $index command: $test_command execute success"
-            fi
-        # 如果正常输出打印信息，则表示执行成功
-        elif grep -iqw "invalid\|argument\|Unknown\|option\|Usage" "$tmpdir/${index}.log"; then
-            msg "LLL $index command: $test_command execute success"
-        # 后面要讨论下，是不是脚本先忽略
-        elif file "$(realpath "$test_command")" 2>&1 | grep -w "script" | grep -qw "text"; then
-            msg "MMM $index command: $test_command is script, ignore"
+        # 判定策略统一收敛到 ts_cmd_check.sh::ts_cmd_check_one（偏差A）
+        # 原 AAA..NNN 的 if/elif 链与此处等价，core_pattern 设置已内置于 ts_cmd_check_one
+        if ts_cmd_check_one "$test_command" "$tmpdir" "$index"; then
+            msg "$index / $nr_command: $test_command -> PASS ($TS_CMD_REASON)"
         else
-            msg "NNN $index command: $test_command execute fail"
+            msg "$index / $nr_command: $test_command -> FAIL ($TS_CMD_REASON)"
             test_flag_ce=$((test_flag_ce + 1))
         fi
     done

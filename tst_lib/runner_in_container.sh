@@ -1,0 +1,210 @@
+#!/bin/bash
+# 容器内测试脚本
+# 环境变量:
+#   PKG_NAME      - 待测软件包名（如 curl-7.61.1.x86_64）
+#   DESKTOP_WHITE - 桌面白名单文件路径（可选，跳过命令测试）
+#   SERVICE_WHITE - 服务白名单文件路径（可选，跳过服务测试）
+# 所有日志写入 /pkgtest/logs/
+# 注：用 /pkgtest 而非 /tmp，因为服务测试模式下 systemd 作 PID 1 会挂 tmpfs 到 /tmp，
+# 遮蔽 /tmp 下的 bind mount（缺陷1修复过程中实测发现）。
+
+set -e
+
+# 容器内不复用 ts_common.sh 的判定逻辑，但复用其 core_pattern 写入策略会污染宿主机
+# (core_pattern 非命名空间化)，故设此标志让 ts_cmd_check_one 跳过写入(借鉴 PR#4)。
+export TST_COMMAND_SKIP_CORE_PATTERN_WRITE=1
+
+# 复用共享判定策略（偏差A）：消除与 ts_common.sh::test_command_execute 的重复/漂移。
+# 容器内由宿主机挂载到 /pkgtest/ts_cmd_check.sh（见 ts_docker_run_one / tests 脚本）。
+TS_CMD_CHECK_LIB="${TS_CMD_CHECK_LIB:-/pkgtest/ts_cmd_check.sh}"
+# shellcheck disable=SC1091
+[ -f "$TS_CMD_CHECK_LIB" ] && source "$TS_CMD_CHECK_LIB" || { echo "ERROR: 缺少 $TS_CMD_CHECK_LIB" >&2; exit 1; }
+
+pkg_name="$PKG_NAME"
+log_dir="/pkgtest/logs"
+result_file="$log_dir/result.txt"
+msg() { echo "[$(date +%H:%M:%S)] $*"; }
+
+# ---- 提取短包名（去掉版本号） ----
+pkg_short=$(echo "$pkg_name" | sed 's/\..*//')
+
+
+# ================================================================
+# 步骤 1: 安装
+# ================================================================
+msg "1. 安装 $pkg_name"
+
+if yum install -y "$pkg_name" > "$log_dir/install.log" 2>&1; then
+    # 记录源码包名和二进制包名，供宿主机汇总时使用
+    src_pkg=$(rpm -qi "$pkg_name" 2>/dev/null | grep -i "Source RPM" | head -1 | awk '{print $NF}')
+    [ -z "$src_pkg" ] && src_pkg="unknown"
+    printf "SRC_PKG:%s\nBIN_PKG:%s\nINSTALL:PASS\n" "$src_pkg" "$pkg_name" > "$result_file"
+    msg "安装成功: $src_pkg"
+else
+    reason=$(grep -m1 -E "Error|conflict|requires" "$log_dir/install.log" 2>/dev/null || echo "yum install 返回非0")
+    # 安装失败时包没装上，拿不到 source rpm，记 unknown
+    cat > "$result_file" << EOF
+SRC_PKG:unknown
+BIN_PKG:$pkg_name
+INSTALL:FAIL:$reason
+COMMAND:SKIP:安装失败
+SERVICE:SKIP:安装失败
+REMOVE:SKIP:安装失败
+EOF
+    msg "安装失败: $reason"
+    exit 0
+fi
+
+
+# ================================================================
+# 步骤 2: 命令测试
+# ================================================================
+msg "2. 命令测试 $pkg_name"
+
+if [ -n "$DESKTOP_WHITE" ] && [ -f "$DESKTOP_WHITE" ] && grep -q "^$pkg_short$" "$DESKTOP_WHITE" 2>/dev/null; then
+    echo "COMMAND:SKIP:桌面白名单" >> "$result_file"
+    msg "跳过命令测试（桌面白名单）: $pkg_short"
+else
+    # 提取 ELF 可执行文件
+    rpm -ql "$pkg_name" 2>/dev/null | grep -E "^/usr/bin/|^/usr/sbin/" > "$log_dir/file.list" 2>/dev/null || true
+
+    if [ ! -s "$log_dir/file.list" ]; then
+        echo "COMMAND:SKIP:包内无 bin/sbin 文件" >> "$result_file"
+        msg "跳过命令测试（无 bin/sbin 文件）"
+    else
+        # 筛选 ELF 文件
+        xargs file < "$log_dir/file.list" 2>/dev/null > "$log_dir/file.type"
+        grep "ELF " "$log_dir/file.type" | awk -F: '{print $1}' > "$log_dir/elf.list"
+        while read -r cmd; do
+            [ -x "$cmd" ] && echo "$cmd"
+        done < "$log_dir/elf.list" > "$log_dir/cmd.list"
+
+        if [ ! -s "$log_dir/cmd.list" ]; then
+            echo "COMMAND:SKIP:无 ELF 可执行文件" >> "$result_file"
+            msg "跳过命令测试（无 ELF 可执行文件）"
+        else
+            cmd_total=$(wc -l < "$log_dir/cmd.list")
+            cmd_fail=0
+            : > "$log_dir/cmd_fail.list"
+
+            # 判定策略统一收敛到 ts_cmd_check.sh::ts_cmd_check_one（偏差A）
+            # 原 8 级 if/elif 链与此处等价；core_pattern 设置已内置在 ts_cmd_check_one
+            while read -r test_cmd; do
+                safe_name=$(echo "$test_cmd" | tr '/' '_')
+                if ts_cmd_check_one "$test_cmd" "$log_dir" "$safe_name"; then
+                    :
+                else
+                    cmd_fail=$((cmd_fail + 1))
+                    # 记录 "命令|原因"，供宿主机汇总按命令逐条输出失败明细(偏差B)
+                    echo "${test_cmd}|${TS_CMD_REASON}" >> "$log_dir/cmd_fail.list"
+                fi
+            done < "$log_dir/cmd.list"
+
+            if [ "$cmd_fail" -eq 0 ]; then
+                echo "COMMAND:PASS" >> "$result_file"
+                msg "命令测试全部通过 ($cmd_total 个)"
+            else
+                # 拼接 "cmd|reason;;cmd|reason"，供汇总解析为逐命令失败明细(偏差B)
+                fail_detail=$(awk '{printf "%s%s", (NR>1?";;":""), $0}' "$log_dir/cmd_fail.list" 2>/dev/null)
+                echo "COMMAND:FAIL:$cmd_fail/$cmd_total 失败: $fail_detail" >> "$result_file"
+                msg "命令测试失败: $cmd_fail/$cmd_total"
+            fi
+        fi
+    fi
+fi
+
+
+# ================================================================
+# 步骤 3: 服务测试
+# ================================================================
+msg "3. 服务测试 $pkg_name"
+
+# 检查是否在服务白名单中（需要特殊配置，跳过）
+if [ -n "$SERVICE_WHITE" ] && [ -f "$SERVICE_WHITE" ] && grep -q "^$pkg_short$" "$SERVICE_WHITE" 2>/dev/null; then
+    echo "SERVICE:SKIP:需特殊配置" >> "$result_file"
+    msg "跳过服务测试（需特殊配置）: $pkg_short"
+else
+    # 识别包内 systemd unit 文件（service/socket/target）
+    rpm -ql "$pkg_name" 2>/dev/null | grep -E '\.(service|socket|target)$' > "$log_dir/unit.list" 2>/dev/null || true
+    svc_count=$(wc -l < "$log_dir/unit.list" 2>/dev/null || echo 0)
+
+    if [ "$svc_count" -eq 0 ]; then
+        echo "SERVICE:SKIP:包内无systemd unit" >> "$result_file"
+        msg "包内无 systemd unit 文件"
+    # 未启用服务测试（默认）：跳过，避免容器内 systemd 复杂性
+    elif [ "$DO_SERVICE_TEST" != "yes" ]; then
+        echo "SERVICE:SKIP:未启用服务测试(用--service-test开启)" >> "$result_file"
+        msg "跳过服务测试（未启用，检测到 $svc_count 个 unit）"
+    # 启用了但容器无 systemd 运行（minimal 镜像有 systemctl 但无 init）
+    elif ! [ -d /run/systemd/system ]; then
+        echo "SERVICE:SKIP:容器无systemd运行" >> "$result_file"
+        msg "跳过服务测试（容器无 systemd 运行，检测到 $svc_count 个 unit）"
+    else
+        # 真实校验每个 unit 的 start → status(active) → stop
+        svc_fail=0
+        svc_tested=0
+        svc_tpl_skip=0
+        svc_detail=""
+        while read -r unit; do
+            [ -z "$unit" ] && continue
+            unit_name=$(basename "$unit")
+            # 模板单元(如 getty@.service)需指定实例名才能启动，直接 start 必失败；
+            # 跳过并记 SKIP，避免误判 FAIL(借鉴 PR#4)。实例单元(getty@tty1.service)正常测试。
+            case "$unit_name" in
+                *@.*) svc_tpl_skip=$((svc_tpl_skip + 1)); svc_detail="${svc_detail}${unit_name}:SKIP(模板) "; msg "跳过模板单元: $unit_name"; continue ;;
+            esac
+            svc_tested=$((svc_tested + 1))
+            msg "测试服务: $unit_name"
+
+            # 三步都成功才算 PASS，任一失败记 FAIL
+            if systemctl start "$unit_name" 2>/dev/null && \
+               systemctl is-active "$unit_name" --quiet 2>/dev/null && \
+               systemctl stop "$unit_name" 2>/dev/null; then
+                svc_detail="${svc_detail}${unit_name}:PASS "
+            else
+                svc_detail="${svc_detail}${unit_name}:FAIL "
+                svc_fail=$((svc_fail + 1))
+                # 兜底停止，避免残留进程（|| true 防止 set -e 退出）
+                systemctl stop "$unit_name" 2>/dev/null || true
+            fi
+        done < "$log_dir/unit.list"
+
+        if [ "$svc_fail" -gt 0 ]; then
+            echo "SERVICE:FAIL:$svc_fail/$svc_count 失败: $svc_detail" >> "$result_file"
+            msg "服务测试失败: $svc_detail"
+        elif [ "$svc_tested" -eq 0 ] && [ "$svc_tpl_skip" -gt 0 ]; then
+            # 所有 unit 都是模板单元，无可测实例
+            echo "SERVICE:SKIP:全部为模板单元(需实例名)" >> "$result_file"
+            msg "服务测试跳过(全部模板单元): $svc_detail"
+        else
+            echo "SERVICE:PASS" >> "$result_file"
+            msg "服务测试通过: $svc_detail"
+        fi
+    fi
+fi
+
+
+# ================================================================
+# 步骤 4: 卸载
+# ================================================================
+msg "4. 卸载 $pkg_name"
+
+if yum remove -y --setopt=clean_requirements_on_remove=False "$pkg_name" > "$log_dir/remove.log" 2>&1; then
+    if grep -q "scriptlet failed" "$log_dir/remove.log" 2>/dev/null; then
+        echo "REMOVE:FAIL:scriptlet failed" >> "$result_file"
+        msg "卸载失败: scriptlet failed"
+    else
+        echo "REMOVE:PASS" >> "$result_file"
+        msg "卸载成功"
+    fi
+else
+    if grep -iqw "protected packages" "$log_dir/remove.log" 2>/dev/null; then
+        echo "REMOVE:PASS" >> "$result_file"
+        msg "卸载跳过（受保护的系统包）"
+    else
+        echo "REMOVE:FAIL:yum remove 返回非0" >> "$result_file"
+        msg "卸载失败"
+    fi
+fi
+
+msg "=== $pkg_name 测试完成 ==="
