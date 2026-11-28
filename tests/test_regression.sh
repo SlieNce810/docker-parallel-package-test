@@ -50,7 +50,7 @@ else
 fi
 
 echo "=== 2. tsuite 用例元信息检查 ==="
-tsuite_out=$("$PROJECT_ROOT/tsuite" list 2>/dev/null || true)
+tsuite_out=$(TST_TS_SYSDIR="$WORK/.ts.sysdir" "$PROJECT_ROOT/tsuite" list 2>/dev/null || true)
 if printf '%s\n' "$tsuite_out" | grep -qE 'command-execute-docker\b'; then
     ok "tsuite list 正确识别 command-execute-docker"
 else
