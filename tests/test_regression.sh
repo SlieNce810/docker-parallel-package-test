@@ -11,8 +11,17 @@ cd "$PROJECT_ROOT" || exit 1
 PASS_CNT=0
 FAIL_CNT=0
 WORK="/tmp/yum_ci_reg_$$"
-trap 'rm -rf "$WORK"' EXIT
+REPORT_BAK=""
+[ -f "$PROJECT_ROOT/logs/report.result" ] && REPORT_BAK="$WORK/report.result.bak"
+_cleanup_reg() {
+    if [ -n "$REPORT_BAK" ] && [ -f "$REPORT_BAK" ]; then
+        cp -f "$REPORT_BAK" "$PROJECT_ROOT/logs/report.result"
+    fi
+    rm -rf "$WORK"
+}
+trap _cleanup_reg EXIT
 mkdir -p "$WORK"
+[ -n "$REPORT_BAK" ] && cp -f "$PROJECT_ROOT/logs/report.result" "$REPORT_BAK"
 
 ok()   { PASS_CNT=$((PASS_CNT + 1)); echo "  [PASS] $*"; }
 fail() { FAIL_CNT=$((FAIL_CNT + 1)); echo "  [FAIL] $*" >&2; }
