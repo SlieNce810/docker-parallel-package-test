@@ -1,0 +1,16 @@
+# 统一行尾符为 LF，避免 Windows 与 WSL/容器混用产生 CRLF 脚本错误
+*.sh text eol=lf
+*.py text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.pkg text eol=lf
+testcase/*.list text eol=lf
+Dockerfile.template text eol=lf
+Makefile* text eol=lf
+configure text eol=lf
+tsuite text eol=lf
+tst_lib/ts_setup text eol=lf
+tst_lib/ts_teardown text eol=lf

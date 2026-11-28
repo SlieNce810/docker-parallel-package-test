@@ -4,14 +4,13 @@
 set -e
 
 PKG_NAME="${1:-curl}"
-LOG_DIR="/tmp/test_single_$(echo $PKG_NAME | tr '.' '_')"
-rm -rf "$LOG_DIR" && mkdir -p "$LOG_DIR"
-
-# runner 脚本在 tst_lib 目录下
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
-RUNNER_SRC="$PROJECT_ROOT/tst_lib/runner_in_container.sh"
+LOG_DIR="/tmp/test_single_$(echo "$PKG_NAME" | sed 's/[^a-zA-Z0-9_.-]/_/g')_$$"
+trap 'rm -rf "$LOG_DIR"' EXIT
+mkdir -p "$LOG_DIR"
 
+RUNNER_SRC="$PROJECT_ROOT/tst_lib/runner_in_container.sh"
 cp "$RUNNER_SRC" "$LOG_DIR/runner.sh"
 chmod +x "$LOG_DIR/runner.sh"
 
@@ -24,9 +23,14 @@ docker run --rm \
     -v "$LOG_DIR:/pkgtest/logs" \
     -v "$PROJECT_ROOT/tst_lib/ts_cmd_check.sh:/pkgtest/ts_cmd_check.sh:ro" \
     -e "PKG_NAME=$PKG_NAME" \
-    ocs-pkg-test:latest \
+    -e "DOCKER_YUM_MIRROR=${DOCKER_YUM_MIRROR:-}" \
+    "${DOCKER_TEST_IMAGE:-ocs-pkg-test:latest}" \
     bash /pkgtest/logs/runner.sh 2>&1 | tee "$LOG_DIR/stdout.log"
 
 echo ""
 echo "=== 结果 ==="
-cat "$LOG_DIR/result.txt" 2>/dev/null || echo "无结果文件"
+[ -f "$LOG_DIR/result.txt" ] || { echo "FAIL: 无结果文件"; exit 1; }
+cat "$LOG_DIR/result.txt"
+grep -q "^INSTALL:PASS$" "$LOG_DIR/result.txt" || { echo "FAIL: 安装未通过"; exit 1; }
+! grep -qE "^(INSTALL|COMMAND|SERVICE|REMOVE):FAIL" "$LOG_DIR/result.txt" || { echo "FAIL: 存在失败项"; exit 1; }
+echo "PASS: test_single.sh ($PKG_NAME)"

@@ -1,26 +1,36 @@
 #!/bin/bash
-# 任务6 端到端验证 + 性能对比（精简版：6个轻量包）
-cd /home/mofan/01_openSource/yum-ci-pkg-test || exit 1
+# 端到端验证 + 性能对比（6个轻量包，预热 repodata 缓存后对比 -j1 与 -j4）
+set -e
 
-msg() { echo "$*"; }
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
+cd "$PROJECT_ROOT" || exit 1
+
+msg() { echo "$*" >&2; }
 err() { echo "ERR: $*" >&2; }
-export TST_TS_TOPDIR=/home/mofan/01_openSource/yum-ci-pkg-test
-source tst_lib/ts_docker.sh || exit 1
+export TST_TS_TOPDIR="$PROJECT_ROOT"
+source "$PROJECT_ROOT/tst_lib/ts_docker.sh" || exit 1
 
-BASE=/tmp/test_e2e
-rm -rf "$BASE" && mkdir -p "$BASE"
+BASE="/tmp/test_e2e_perf_$$"
+BASE2="/tmp/test_e2e_serial_$$"
+trap 'rm -rf "$BASE" "$BASE2"' EXIT
+mkdir -p "$BASE" "$BASE2/logs"
 touch "$BASE/desktop.list"
-echo "tree" > "$BASE/service.list"
+touch "$BASE/service.list"
 
-# 6 个轻量包
-PKGS="tree bc less unzip gzip tar"
-TIMEOUT=120
+PKGS="tree jq less nano bc cpio"
+TIMEOUT=150
+JOBS="${1:-4}"
 
-# ---- 1. Docker 并发 ----
-echo "========== Docker 并发 (-j 3) =========="
+BASE_IMAGE=$(ts_docker_get_base_image)
+ts_docker_build_base_image "$BASE_IMAGE"
+ts_docker_prepare_cache
+
+echo "========== Docker 并发 (-j $JOBS) =========="
+g_run_id="perf-p-$$"
+export g_run_id
 start=$(date +%s)
-g_docker_workdir="$BASE"
-ts_docker_init_semaphore 3
+ts_docker_init_semaphore "$JOBS"
 total=0
 for pkg in $PKGS; do
     total=$((total + 1))
@@ -37,17 +47,15 @@ wait
 ts_docker_destroy_semaphore
 end=$(date +%s)
 docker_elapsed=$((end - start))
-echo "Docker并发耗时: ${docker_elapsed}s (共 $total 包)"
+echo "Docker 并发(-j $JOBS) 耗时: ${docker_elapsed}s (共 $total 包)"
 
-ts_aggregate_results <(echo "$PKGS" | tr ' ' '\n') "$BASE/logs" "$BASE" "3"
-echo ""
-cat "$BASE"/failure-summary-*.txt
+ts_aggregate_results <(echo "$PKGS" | tr ' ' '\n') "$BASE/logs" "$BASE" "$JOBS"
+cat "$g_docker_last_summary"
 echo ""
 
-# ---- 2. 串行基线 ----
-echo "========== 串行基线 =========="
-BASE2=/tmp/test_e2e_serial
-rm -rf "$BASE2" && mkdir -p "$BASE2/logs"
+echo "========== 串行基线 (-j 1) =========="
+g_run_id="perf-s-$$"
+export g_run_id
 start=$(date +%s)
 for pkg in $PKGS; do
     mkdir -p "$BASE2/logs/$pkg"
@@ -57,14 +65,14 @@ for pkg in $PKGS; do
 done
 end=$(date +%s)
 serial_elapsed=$((end - start))
-echo "串行耗时: ${serial_elapsed}s (共 $total 包)"
+echo "串行基线(-j 1) 耗时: ${serial_elapsed}s (共 $total 包)"
+ts_aggregate_results <(echo "$PKGS" | tr ' ' '\n') "$BASE2/logs" "$BASE2" "1"
 echo ""
 
-# ---- 3. 对比 ----
 echo "========== 性能对比 =========="
 echo "待测包数: $total"
-echo "Docker并发(-j3): ${docker_elapsed}s"
-echo "串行基线:        ${serial_elapsed}s"
+echo "Docker并发(-j${JOBS}): ${docker_elapsed}s"
+echo "串行基线(-j1):        ${serial_elapsed}s"
 if [ "$serial_elapsed" -gt 0 ] && [ "$docker_elapsed" -gt 0 ]; then
     speedup=$(awk "BEGIN{printf \"%.2f\", $serial_elapsed/$docker_elapsed}")
     echo "加速比: ${speedup}x"

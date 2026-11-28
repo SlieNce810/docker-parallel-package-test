@@ -1,0 +1,34 @@
+# ===== 编辑器 / OS =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ===== Python 缓存 =====
+__pycache__/
+*.pyc
+*.pyo
+
+# ===== C 构建产物（cmd/testcase/kmod/tst_lib/tst_common 编译输出）=====
+*.o
+*.a
+*.d
+*.so
+*.test
+*.cmd
+*.ko
+*.mod
+*.mod.c
+Module.symvers
+modules.order
+compile_commands.json
+
+# ===== 测试输出 / 临时产物 =====
+package-command-result-*.txt
+failure-summary-*.txt
+docker-logs-*/
+*.xlsx
+tcase.json
+.uuid
