@@ -71,10 +71,10 @@ ts_cmd_check_one() {
         _lib=$(grep -oE 'lib[^ :]*\.so[^ :]*' "$log" 2>/dev/null | head -1)
         TS_CMD_REASON="缺库 ${_lib:-shared libraries}"; return 1
     fi
-    # 策略 5: 符号链接目标不存在
-    if ! realpath "$cmd" >/dev/null 2>&1; then TS_CMD_REASON="符号链接目标不存在"; return 1; fi
+    # 策略 5: 符号链接目标不存在（-e 要求路径上每一级及最终目标均真实存在）
+    if ! realpath -e "$cmd" >/dev/null 2>&1; then TS_CMD_REASON="符号链接目标不存在"; return 1; fi
     # 策略 6: ELF 文件 strace 跟踪 exec
-    if file "$(realpath "$cmd")" 2>&1 | grep -qw ELF; then
+    if file "$(realpath -e "$cmd")" 2>&1 | grep -qw ELF; then
         if timeout -s SIGKILL 1 strace "$cmd" --help 2>&1 | head -n 1 | grep -q "^exec.* = 0$"; then
             return 0
         fi
@@ -90,7 +90,7 @@ ts_cmd_check_one() {
         return 0
     fi
     # 策略 9: 脚本文本文件，忽略（不算失败）
-    if file "$(realpath "$cmd")" 2>&1 | grep -qw "text"; then
+    if file "$(realpath -e "$cmd")" 2>&1 | grep -qw "text"; then
         TS_CMD_REASON="script"; return 0
     fi
     # 策略 10: 其余失败
