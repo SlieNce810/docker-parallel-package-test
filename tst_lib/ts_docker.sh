@@ -140,7 +140,7 @@ ts_docker_build_base_image() {
 #   $2 -- 是否强制刷新（1=强制刷新，0=TTL 内复用，默认 0）
 #   $3 -- 缓存有效期秒数（默认 21600 = 6 小时）
 ts_docker_prepare_cache() {
-    local safe_tag safe_mirror
+    local safe_tag safe_mirro
     safe_tag=$(printf '%s' "$g_docker_image_tag" | sed 's/[^a-zA-Z0-9_.-]/_/g')
     safe_mirror=$(printf '%s' "${DOCKER_YUM_MIRROR:-default}" | cksum | awk '{print $1}')
     local cache_root="${1:-${XDG_CACHE_HOME:-$HOME/.cache}/yum-ci-pkg-test/${safe_tag}_${safe_mirror}}"
@@ -166,11 +166,13 @@ ts_docker_prepare_cache() {
 
     mkdir -p "$dnf_data_dir"
     msg "预热 yum repodata 缓存到 $dnf_data_dir ..."
-    local prep_log prep_cmd
+    local prep_log prep_cmd host_uid host_gid
     prep_log="$(mktemp)"
-    prep_cmd="yum makecache -y"
+    host_uid=$(id -u)
+    host_gid=$(id -g)
+    prep_cmd="yum makecache -y && chown -R ${host_uid}:${host_gid} /var/cache/dnf"
     if [ -n "${DOCKER_YUM_MIRROR:-}" ]; then
-        prep_cmd="sed -i 's|https\?://mirrors\.opencloudos\.tech/opencloudos|${DOCKER_YUM_MIRROR%/}|g' /etc/yum.repos.d/*.repo 2>/dev/null || true; yum makecache -y"
+        prep_cmd="sed -i 's|https\?://mirrors\.opencloudos\.tech/opencloudos|${DOCKER_YUM_MIRROR%/}|g' /etc/yum.repos.d/*.repo 2>/dev/null || true; ${prep_cmd}"
     fi
     if timeout 240 docker run --rm \
         --label "yum-ci.run=${g_run_id:-none}" \
@@ -313,7 +315,7 @@ ts_docker_run_one() {
     fi
 }
 
-# 服务测试模式：以特权容器运行 systemd(PID 1)，docker exec 执行 runner
+# 服务测试模式：以特权容器运行 systemd(PID 1)，docker exec 执行 runne
 # 选用 --entrypoint /sbin/init detached + docker exec 方案的原因：
 #   systemd 必须作为 PID 1 才能引导，后台 `&` 方式(非 PID1) 实测无法启动
 #   ("Couldn't find an alternative telinit implementation to spawn")。
@@ -547,7 +549,7 @@ ts_aggregate_results() {
             else
                 # 偏差B: 解析 COMMAND:FAIL 的 "cmd|reason;;cmd|reason"，按命令逐条输出失败明细。
                 # 用 < <(...) 而非管道，确保 while 体在当前 shell 内、command_fails 修改生效。
-                local _detail _entry _fc _fr
+                local _detail _entry _fc _f
                 _detail=$(printf '%s' "$command_reason" | sed 's/.*失败: //')
                 if [ -n "$_detail" ] && printf '%s' "$_detail" | grep -q '|'; then
                     # || [ -n "$_entry" ] 处理末行无换行(经 tr 转换后最后一项常缺尾换行)

@@ -117,7 +117,28 @@
 
 ## 实测性能数据
 
-以下数据均基于同一批 **6 个轻量包**在 `opencloudos9-minimal` 容器环境下**实测**获得（单容器 `--cpus 1 --memory 512m`）：
+### 1. 物理机锁频实测（ThinkPad T490：i7-8665U 4C8T 锁定 1.90 GHz / 关睿频，Ubuntu 26.04 + Docker 29.9.3，`--mirror tencent`）
+
+**缓存 A/B 对比（6 包：`tree jq less nano bc cpio`，`-j 4`，`--cpus 1 --memory 512m`）**：
+
+| 模式 | 墙钟耗时 | 加速比 / 降幅（vs `--no-cache`） | 详情文档 |
+|---|---|---|---|
+| `--no-cache`（每容器独立拉取 ~40 MB 元数据） | 94.51 s | 1.00x (基线) | [性能对比报告](docs/command-execute-docker-性能对比报告.md#七物理机锁频对比测试2026-11-28t490) |
+| `--refresh-cache`（含首次 1 次缓存预热 + 6 包） | 38.84 s | **2.43x**（**-58.9%**） | [性能对比报告](docs/command-execute-docker-性能对比报告.md#七物理机锁频对比测试2026-11-28t490) |
+| 复用预热 repodata 缓存 | **15.94 s** | **5.93x**（**-83.1%**） | [性能对比报告](docs/command-execute-docker-性能对比报告.md#七物理机锁频对比测试2026-11-28t490) |
+
+**20 个未预装实用包并发扩展曲线（复用预热缓存，全流程 `install → ELF 命令校验 → remove`，20/20 PASS）**：
+
+| 并发度 | 墙钟耗时 | 加速比（vs `-j 1`） | 耗时降幅 |
+|---|---|---|---|
+| `-j 1`（串行基线） | 119.28 s | 1.00x | 基线 |
+| `-j 2` | 56.31 s | **2.12x** | **-52.8%** |
+| `-j 4` | 38.95 s | **3.06x** | **-67.3%** |
+| `-j 8` | **34.58 s** | **3.45x** | **-71.0%** |
+
+### 2. WSL2 早期 6 包实测（无 repodata 缓存基线）
+
+以下数据为优化引入宿主机 repodata 缓存前，在 WSL2 + `opencloudos9-minimal` 下测得：
 
 | 测试批次 | 方案 | 墙钟耗时 | 加速比 / 变化 | 详情文档 |
 |---|---|---|---|---|
@@ -137,5 +158,5 @@
 bash tests/run_all.sh
 
 # 2. 全量容器端到端验证（含镜像构建、PID 1 systemd 服务启停、白名单跳过、失败日志保留）
-bash tests/run_all.sh --docker
+bash tests/run_all.sh --docke
 ```
